@@ -1,0 +1,30 @@
+procedure TfProdutividade01.SalvarSQLParam(AQuery: TpFIBDataSet; const AFileName: string);
+var
+  i: Integer;
+  LogStr: TStringList;
+begin
+  LogStr := TStringList.Create;
+  try
+    LogStr.Add('-- SQL Gerado --');
+    LogStr.AddStrings(AQuery.SelectSQL);  
+
+    LogStr.Add('');
+    LogStr.Add('-- Parâmetros --');
+    for i := 0 to AQuery.Params.Count - 1 do
+    begin
+      LogStr.Add(Format('%s = %s', [AQuery.Params[i].Name, VarToStr(AQuery.Params[i].Value)]));
+    end;
+
+ 
+    if not DirectoryExists(ExtractFilePath(AFileName)) then
+      ForceDirectories(ExtractFilePath(AFileName));
+
+    LogStr.SaveToFile(AFileName);
+  finally
+    LogStr.Free;
+  end;
+end;
+
+
+como usar 
+SalvarSQLParam(QryClientes, 'D:\Bruno\Temp\ConsultaClientes.sql');
